@@ -5,25 +5,57 @@
 			"match": "^\\s*(#).*$",
 			"name": "comment.line.number-sign.mcs",
 			"captures": {
-				"1": { "name": "punctuation.definition.comment.mcs" }
+				"1": {
+					"name": "punctuation.definition.comment.mcs"
+				}
+			}
+		},
+		{
+			"match": "^\\s*(!)(purge|register|ignorecase)\\b\\s*$",
+			"captures": {
+				"1": {
+					"name": "keyword.operator.mcs"
+				},
+				"2": {
+					"name": "constant.language.mcs"
+				}
+			}
+		},
+		{
+			"match": "^\\s*(\\$)(\\S+)\\s*$",
+			"captures": {
+				"1": {
+					"name": "keyword.operator.mcs"
+				},
+				"2": {
+					"name": "entity.name.type.class.mcs"
+				}
 			}
 		},
 		{
 			"begin": "^\\s*(@)(delete|drop|case|include|register|type)\\b",
 			"beginCaptures": {
-				"1": { "name": "keyword.operator.mcs" },
-				"2": { "name": "entity.name.type.class.mcs" }
+				"1": {
+					"name": "keyword.operator.mcs"
+				},
+				"2": {
+					"name": "keyword.control.mcs"
+				}
 			},
 			"end": "$",
 			"patterns": [
 				{
 					"begin": "\\G\\[",
 					"beginCaptures": {
-						"0": { "name": "punctuation.definition.brackets.begin.mcs" }
+						"0": {
+							"name": "punctuation.definition.brackets.begin.mcs"
+						}
 					},
 					"end": "(\\])\\s*$|(?=$)",
 					"endCaptures": {
-						"1": { "name": "punctuation.definition.brackets.end.mcs" }
+						"1": {
+							"name": "punctuation.definition.brackets.end.mcs"
+						}
 					},
 					"patterns": [
 						{
@@ -34,9 +66,18 @@
 							"captures": {
 								"0": {
 									"patterns": [
-										{ "match": "\\b(case|delete|type)\\b", "name": "variable.other.property.mcs" },
-										{ "match": ",", "name": "punctuation.separator.comma.mcs" },
-										{ "match": "[^,\\s]+", "name": "invalid.illegal.property.mcs" }
+										{
+											"match": "\\b(case|delete|type)\\b",
+											"name": "variable.other.property.mcs"
+										},
+										{
+											"match": ",",
+											"name": "punctuation.separator.comma.mcs"
+										},
+										{
+											"match": "[^,\\s]+",
+											"name": "invalid.illegal.property.mcs"
+										}
 									]
 								}
 							}
@@ -44,19 +85,25 @@
 						{
 							"match": "(?<=@case\\[)\\s*(low|title|up)?\\s*(?=\\])",
 							"captures": {
-								"1": { "name": "variable.other.property.mcs" }
+								"1": {
+									"name": "variable.other.property.mcs"
+								}
 							}
 						},
 						{
 							"match": "(?<=@include\\[)\\s*([^\\]\\s][^\\]]*?)\\s*(?=\\])",
 							"captures": {
-								"1": { "name": "variable.other.property.mcs" }
+								"1": {
+									"name": "variable.other.property.mcs"
+								}
 							}
 						},
 						{
 							"match": "(?<=@type\\[)\\s*(franchises|genres|persons|tags)\\s*(?=\\])",
 							"captures": {
-								"1": { "name": "variable.other.property.mcs" }
+								"1": {
+									"name": "variable.other.property.mcs"
+								}
 							}
 						},
 						{
@@ -71,18 +118,41 @@
 				}
 			]
 		},
-		{ "match": "^\\s*@.*$", "name": "invalid.illegal.directive.mcs" },
 		{
-			"match": "^(?!\\s*@)\\s*((?:[^\\s\"'>]+|\"(?:\\\\.|[^\"])*\"|'(?:\\\\.|[^'])*')+?)\\s*(>)\\s*((?:[^\\s\"'>]+|\"(?:\\\\.|[^\"])*\"|'(?:\\\\.|[^'])*')+?)\\s*$",
-			"captures": {
-				"1": { "name": "string.unquoted.mcs" },
-				"2": { "name": "keyword.operator.mcs" },
-				"3": { "name": "string.unquoted.mcs" }
-			}
+			"match": "^\\s*@.*$",
+			"name": "invalid.illegal.directive.mcs"
 		},
 		{
-			"match": "^(?!\\s*@).+$",
-			"name": "string.unquoted.mcs"
+			"begin": "^\\s*(?=[^@$!#\\s])",
+			"end": "$",
+			"patterns": [
+				{
+					"match": "(?:^|(?<=\\s))(?:([pfgt])|([^\\s:\">]+))(:)(?=\\S)",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.mcs"
+						},
+						"2": {
+							"name": "invalid.illegal.prefix.mcs"
+						},
+						"3": {
+							"name": "keyword.operator.mcs"
+						}
+					}
+				},
+				{
+					"match": "(?:^|(?<=\\s))(>)(?=\\s|$)",
+					"name": "keyword.operator.mcs"
+				},
+				{
+					"match": "\"(?:\\\\.|[^\"])*\"|'(?:\\\\.|[^'])*'",
+					"name": "string.quoted.mcs"
+				},
+				{
+					"match": "[^\\s\">]+",
+					"name": "string.unquoted.mcs"
+				}
+			]
 		}
 	]
 }

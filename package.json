@@ -3,7 +3,7 @@
 	"displayName": "MCS Syntax",
 	"icon": "icons/icon.png",
 	"description": "Melon classificator script syntax support for VS Code based IDE.",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"publisher": "dub1401",
 	"repository": {
 		"type": "git",
