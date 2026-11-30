@@ -1,6 +1,7 @@
 {
 	"name": "mcs-syntax",
 	"displayName": "MCS Syntax",
+	"icon": "icons/icon.png",
 	"description": "Melon classificator script syntax support for VS Code based IDE.",
 	"version": "0.1.1",
 	"publisher": "dub1401",
@@ -11,6 +12,9 @@
 	"engines": {
 		"vscode": "^1.80.0"
 	},
+	"categories": [
+		"Programming Languages"
+	],
 	"contributes": {
 		"languages": [
 			{
